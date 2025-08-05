@@ -5,16 +5,25 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { Button, StyleSheet, View } from 'react-native';
+import NativeModuleSample from './specs/NativeModuleSample'; // Adjust the import path as necessary
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const handleCheckNativeModule = async () => {
+    try {
+      const isAvailable = await NativeModuleSample.checkIfModuleIsAvailable();
+      console.log('Native Module is available:', isAvailable);
+    } catch (error) {
+      console.error('Error checking native module:', error);
+    }
+  };
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
+      <Button
+        title="Check Native Module Availability"
+        onPress={handleCheckNativeModule}
+      />
     </View>
   );
 }
